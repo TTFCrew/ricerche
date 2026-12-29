@@ -1,0 +1,12 @@
+# Ricerche TTFCrew
+
+Raccolta delle ricerche fatte per il progetto del gestionale per il terzo settore. I file stanno in `ricerche/`, uno per ricerca, nominati `AAAA-MM-GG-argomento.md`, con fonti e voci da verificare.
+
+**Regola:** ogni nuova ricerca va salvata qui e aggiunta all'indice sotto nello stesso commit.
+
+## Indice
+
+| Data | Ricerca | File | Stato |
+|---|---|---|---|
+| 2026-12-29 | Attività di interesse generale, art. 5 CTS (lettere a-z) e nota ODV | [file](ricerche/2026-12-29-attivita-interesse-generale-art5-cts.md) | Lettera e) da riverificare |
+| 2026-12-29 | Fiscalità di ODV, APS ed ETS | [file](ricerche/2026-12-29-fiscalita-odv-aps-ets.md) | IRAP, imposte indirette, 5 per mille da verificare |
