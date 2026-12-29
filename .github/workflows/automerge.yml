@@ -1,0 +1,37 @@
+name: Auto-merge ricerche
+
+# Abilita l'auto-merge (squash) sulle PR pronte che toccano solo ricerche, README e docs.
+# Il merge avviene quando i check obbligatori di `main` sono verdi.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  automerge:
+    if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verifica che i file toccati siano ammessi
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          files=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR}/files?per_page=100" --paginate --jq '.[].filename')
+          if echo "$files" | grep -qvE '^(ricerche/|docs/|README\.md$)'; then
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "La PR tocca file fuori da ricerche/, docs/, README.md: merge manuale."
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Abilita auto-merge
+        if: steps.scope.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge --auto --squash "$PR_URL"

@@ -1,0 +1,44 @@
+name: Chiedi a Copilot di allineare il README
+
+# Se l'indice del README non è allineato, chiede al coding agent di Copilot di sistemarlo.
+# Serve il secret COPILOT_PAT (token personale di un utente con Copilot): i commenti
+# fatti con GITHUB_TOKEN non attivano l'agente. Senza secret il job non fa nulla.
+on:
+  pull_request:
+    types: [opened, synchronize]
+    branches: [main]
+    paths: ["ricerche/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  nudge:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'copilot-swe-agent[bot]'
+    runs-on: ubuntu-latest
+    env:
+      COPILOT_PAT: ${{ secrets.COPILOT_PAT }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Controllo indice
+        id: check
+        run: |
+          if python3 scripts/readme_index.py --check 2> problems.txt; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Commento a @copilot
+        if: steps.check.outputs.ok == 'false' && env.COPILOT_PAT != ''
+        env:
+          GH_TOKEN: ${{ secrets.COPILOT_PAT }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          {
+            echo "@copilot l'indice del README non è allineato alle ricerche:"
+            echo
+            sed 's/^/- /' problems.txt
+            echo
+            echo "Segui .github/copilot-instructions.md: aggiorna il README, poi rendi la PR pronta."
+          } > body.md
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file body.md
