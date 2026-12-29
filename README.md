@@ -12,3 +12,4 @@ Raccolta delle ricerche fatte per il progetto del gestionale per il terzo settor
 | 2026-12-29 | Fiscalità di ODV, APS ed ETS | [file](ricerche/2026-12-29-fiscalita-odv-aps-ets.md) | IRAP, imposte indirette, 5 per mille da verificare |
 | 2026-12-29 | Gestionali per contabilità e fiscalità di ODV, APS ed ETS (funzioni e prezzi) | [file](ricerche/2026-12-29-gestionali-contabilita-fiscalita-ets.md) | Prezzi e funzioni da riverificare; alcuni siti letti di seconda mano |
 | 2026-12-29 | Formati file di trasmissione ODV/APS/ETS (RUNTS, Entrate, 5 per mille) | [file](ricerche/2026-12-29-formati-file-trasmissioni-ets.md) | XBRL, cassetto fiscale ed EAS/ENC da verificare |
+| 2026-12-29 | Business plan del gestionale, versione ETS | [file](ricerche/2026-12-29-business-plan-ets.md) | Parere ETS, IVA e obiettivo Google Ad Grants da verificare |
