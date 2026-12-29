@@ -2,7 +2,7 @@
 
 Raccolta delle ricerche fatte per il progetto del gestionale per il terzo settore. I file stanno in `ricerche/`, uno per ricerca, nominati `AAAA-MM-GG-argomento.md`, con fonti e voci da verificare.
 
-**Regola:** ogni nuova ricerca va salvata qui e aggiunta all'indice sotto nello stesso commit.
+**Regola:** ogni nuova ricerca va salvata qui e aggiunta all'indice sotto nello stesso commit. L'automazione è descritta in [docs/specs/automazione-readme-pr.md](docs/specs/automazione-readme-pr.md): `python3 scripts/readme_index.py --fix` aggiunge le righe mancanti.
 
 ## Indice
 
