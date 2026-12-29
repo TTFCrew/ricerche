@@ -10,3 +10,4 @@ Raccolta delle ricerche fatte per il progetto del gestionale per il terzo settor
 |---|---|---|---|
 | 2026-12-29 | Attività di interesse generale, art. 5 CTS (lettere a-z) e nota ODV | [file](ricerche/2026-12-29-attivita-interesse-generale-art5-cts.md) | Lettera e) da riverificare |
 | 2026-12-29 | Fiscalità di ODV, APS ed ETS | [file](ricerche/2026-12-29-fiscalita-odv-aps-ets.md) | IRAP, imposte indirette, 5 per mille da verificare |
+| 2026-12-29 | Formati file di trasmissione ODV/APS/ETS (RUNTS, Entrate, 5 per mille) | [file](ricerche/2026-12-29-formati-file-trasmissioni-ets.md) | XBRL, cassetto fiscale ed EAS/ENC da verificare |
